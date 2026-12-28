@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "train-sentinel"
+version = "0.1.0"
+description = "Real-time AI training stability monitor for loss spikes, gradient explosions, NaNs, dead neurons, and checkpoint rollback alerts."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Abimael Silva" }]
+keywords = [
+    "pytorch",
+    "training",
+    "stability",
+    "monitoring",
+    "mlops",
+    "gradients",
+    "nan",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+train-sentinel = "train_sentinel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abimaeltech/train-sentinel"
+Repository = "https://github.com/abimaeltech/train-sentinel"
+Issues = "https://github.com/abimaeltech/train-sentinel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/train_sentinel"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["train_sentinel"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
